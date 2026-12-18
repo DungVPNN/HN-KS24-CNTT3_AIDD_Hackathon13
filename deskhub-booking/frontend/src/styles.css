@@ -8,6 +8,7 @@ body {
 }
 h1 { color: #0f766e; margin-bottom: 4px; }
 .meta { color: #64748b; margin-bottom: 20px; font-size: 14px; }
+.muted { color: #64748b; font-size: 13px; }
 .card {
   background: #fff;
   border: 1px solid #e2e8f0;
@@ -24,13 +25,30 @@ h1 { color: #0f766e; margin-bottom: 4px; }
   display: flex;
   gap: 10px;
   margin-bottom: 12px;
+  flex-wrap: wrap;
 }
+.inline-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.panel-head h3 { margin: 0; }
+.action-panel { border-color: #99f6e4; background: #f0fdfa; }
 input, select, button {
   padding: 8px 10px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 14px;
 }
+input[type="checkbox"] { padding: 0; }
 button {
   background: #0f766e;
   color: #fff;
@@ -40,8 +58,12 @@ button {
 }
 button.secondary { background: #475569; margin-right: 4px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
 th { background: #f1f5f9; }
+td.actions { white-space: nowrap; }
+td.actions button { padding: 6px 8px; font-size: 12px; margin: 0 4px 4px 0; }
+.zone-type { color: #64748b; font-size: 12px; margin-top: 2px; }
+.total-row td { font-weight: 700; background: #f8fafc; }
 .banner { padding: 10px; border-radius: 6px; margin-bottom: 12px; }
 .banner.ok { background: #dcfce7; color: #166534; }
 .banner.err { background: #fee2e2; color: #991b1b; }
