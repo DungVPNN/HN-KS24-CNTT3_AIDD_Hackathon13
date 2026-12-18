@@ -2,8 +2,8 @@
 
 - **Mã đề:** 13
 - **Họ và tên:**
-- **Lớp:**
-- **Link repository GitHub:**
+- **Lớp:** HN-KS24-CNTT3
+- **Link repository GitHub:** https://github.com/DungVPNN/HN-KS24-CNTT3_AIDD_Hackathon13
 - **Hệ điều hành:** Windows 11
 - **Phiên bản Java, Node.js:** Java 17.0.18 (Microsoft Build), Node.js v22.20.0, MySQL 8.0.44
 
@@ -280,7 +280,7 @@ id end_date   extension_count extension_fee status    overstay_fee card_fee refu
 
 ## 6. Git, phạm vi sửa và build (mục 4.5)
 
-Các lệnh dưới đây chạy trên repo `starter-kit` tại commit `cd28aca` (ngay trước commit tài liệu cuối chỉ bổ sung nội dung `submission.md`; commit cuối không sửa mã nguồn nên danh sách tệp/phạm vi không đổi):
+Các lệnh dưới đây chạy trên repo `starter-kit` tại commit `cd28aca` (ngay trước các commit tài liệu cuối chỉ bổ sung nội dung `submission.md` và điền link repository; các commit này không sửa mã nguồn nên danh sách tệp/phạm vi không đổi):
 
 ```shell
 git log --oneline
