@@ -29,6 +29,7 @@ public class BookingService {
   public static final int MAX_EXTENSION_COUNT = 3;
   public static final int FULL_PRICE_EXTRA_DAYS = 5;
   public static final int MAX_HELD_DAYS = 20;
+  public static final int MAX_OVERSTAY_DAYS = 3;
   public static final int CARD_FEE = 200000;
   private static final List<BookingStatus> ACTIVE_STATUSES = List.of(BookingStatus.RESERVED, BookingStatus.ACTIVE);
 
@@ -212,6 +213,33 @@ public class BookingService {
 
     List<ExtensionLog> history = extensionLogRepository.findByBookingIdOrderByIdAsc(bookingId);
     return Map.of("booking", saved, "fee", fee, "history", history);
+  }
+
+  public Booking checkOutBooking(Long bookingId, Boolean cardReturned) {
+    if (cardReturned == null) {
+      throw new ApiException(HttpStatus.BAD_REQUEST, "cardReturned is required and must be true or false");
+    }
+    Booking booking = findBooking(bookingId);
+    if (booking.getStatus() != BookingStatus.ACTIVE) {
+      throw new ApiException(HttpStatus.CONFLICT, "Only ACTIVE bookings can be checked out");
+    }
+    LocalDate today = getToday();
+    long rawOverstayDays = ChronoUnit.DAYS.between(booking.getEndDate(), today);
+    int overstayDays = (int) Math.max(0, rawOverstayDays);
+    int overstayFee = booking.getZone().getDailyRate() * Math.min(overstayDays, MAX_OVERSTAY_DAYS);
+    int cardFee = cardReturned ? 0 : CARD_FEE;
+    int totalDue = overstayFee + cardFee;
+    int deposit = booking.getDeposit();
+    int refundAmount = deposit >= totalDue ? deposit - totalDue : 0;
+    int extraCharge = deposit >= totalDue ? 0 : totalDue - deposit;
+
+    booking.setOverstayFee(overstayFee);
+    booking.setCardFee(cardFee);
+    booking.setRefundAmount(refundAmount);
+    booking.setExtraCharge(extraCharge);
+    booking.setStatus(BookingStatus.COMPLETED);
+    booking.setCheckoutDate(today);
+    return bookingRepository.save(booking);
   }
 
   /** True when on at least one day of the period every seat of the zone is held by another booking. */
